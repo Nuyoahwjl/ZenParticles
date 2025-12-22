@@ -19,13 +19,11 @@
   </a>
 </p>
 
----
 
 *A creative particle effects application combining computer vision and 3D graphics technology*
 
 </div>
 
----
 
 <div align="center">
 
@@ -39,7 +37,6 @@
 
 </div>
 
----
 
 <div align="center">
 
@@ -55,71 +52,6 @@
 
 </div>
 
----
-
-<div align="center">
-
-## 🚀 Quick Start
-
-</div>
-
-<div align="center">
-
-### Requirements
-
-</div>
-
-<div align="center">
-
-- **Node.js** (v18+ recommended)
-- Modern browser with WebGL support
-- Webcam (for gesture control)
-
-</div>
-
-<div align="center">
-
-### Installation & Running
-
-</div>
-
-```bash
-# Clone the repository
-git clone https://github.com/Nuyoahwjl/ZenParticles.git
-
-# Navigate to the project directory
-cd ZenParticles
-
-# Install dependencies
-npm install
-
-# Start the development server
-npm run dev
-```
-
-<div align="center">
-
-Visit `http://localhost:5173` to start the experience!
-
-</div>
-
-<div align="center">
-
-### Production Build
-
-</div>
-
-```bash
-npm run build
-```
-
-<div align="center">
-
-Build output will be in the `dist` directory.
-
-</div>
-
----
 
 <div align="center">
 
@@ -138,7 +70,6 @@ Build output will be in the `dist` directory.
 
 </div>
 
----
 
 <div align="center">
 
@@ -163,7 +94,6 @@ ZenParticles/
 └── tsconfig.json         # TypeScript Configuration
 ```
 
----
 
 <div align="center">
 
@@ -173,14 +103,16 @@ ZenParticles/
 
 <div align="center">
 
-1. **Allow Camera Permission** - Grant camera access when prompted for the first time
-2. **Keep Hands Visible** - Ensure your hands are within the camera's field of view
-3. **Proper Lighting** - Good lighting conditions improve gesture recognition accuracy
-4. **Try Different Shapes** - Each particle shape offers unique visual effects
+**Allow Camera Permission** - Grant camera access when prompted for the first time
+
+**Keep Hands Visible** - Ensure your hands are within the camera's field of view
+
+**Proper Lighting** - Good lighting conditions improve gesture recognition accuracy
+
+**Try Different Shapes** - Each particle shape offers unique visual effects
 
 </div>
 
----
 
 <div align="center">
 
