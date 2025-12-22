@@ -1,9 +1,9 @@
 <div align="center">
 
-# ✨ ZenParticles
+# ✨ ZenParticles ✨
 
 <p align="center">
-  <strong>🌌 Real-time Interactive 3D Particle System Controlled by Gestures</strong>
+  <strong>🌌 Real-time Interactive 3D Particle System Controlled by Gestures 🌌</strong>
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@
 
 <div align="center">
 
-## 🎯 About
+## 🎯 About 🎯
 
 </div>
 
@@ -40,7 +40,7 @@
 
 <div align="center">
 
-### 🛠️ Custom Controls
+### 🔨 Custom Controls 🔨
 
 | Feature | Description |
 |:------:|:------:|
@@ -55,7 +55,7 @@
 
 <div align="center">
 
-## 🛠️ Tech Stack
+## 🛠️ Tech Stack 🛠️
 
 | Technology | Purpose |
 |:------:|:------:|
@@ -73,7 +73,7 @@
 
 <div align="center">
 
-## 📁 Project Structure
+## 📁 Project Structure 📁
 
 </div>
 
@@ -97,8 +97,8 @@ ZenParticles/
 
 <div align="center">
 
-## 🎮 Usage Tips
-
+## 🎮 Usage Tips 🎮
+ 
 </div>
 
 <div align="center">
