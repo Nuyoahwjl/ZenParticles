@@ -3,7 +3,7 @@
 # ✨ ZenParticles
 
 <p align="center">
-  <strong>🌌 用手势操控的实时交互式 3D 粒子系统</strong>
+  <strong>🌌 Real-time Interactive 3D Particle System Controlled by Gestures</strong>
 </p>
 
 <p align="center">
@@ -15,107 +15,175 @@
 
 <p align="center">
   <a href="https://Nuyoahwjl.github.io/ZenParticles/">
-    <img src="https://img.shields.io/badge/🚀_在线演示-点击体验-00D4AA?style=for-the-badge" alt="Live Demo" />
+    <img src="https://img.shields.io/badge/🚀_Live_Demo-Try_It_Now-00D4AA?style=for-the-badge" alt="Live Demo" />
   </a>
 </p>
 
 ---
 
-*一个融合计算机视觉与 3D 图形技术的创意粒子特效应用*
+*A creative particle effects application combining computer vision and 3D graphics technology*
 
 </div>
-
-## 🎯 项目简介
-
-**ZenParticles** 是一个基于 Web 的实时 3D 粒子系统应用，利用 MediaPipe 手势识别技术，让用户可以通过摄像头用手势与粒子进行交互。
-
-### 🛠️ 自定义控制
-
-| 功能 | 说明 |
-|------|------|
-| 🎨 **颜色选择** | 多种预设颜色 + 自定义取色器 |
-| ⚡ **旋转速度** | 可调节的自动旋转速度 |
-| 🔵 **粒子大小** | 灵活的粒子尺寸控制 |
-| 📹 **摄像头预览** | 可开关的手势识别画面 |
-| 🖥️ **全屏模式** | 沉浸式体验 |
-
-## 🚀 快速开始
-
-### 环境要求
-
-- **Node.js** (推荐 v18+)
-- 支持 WebGL 的现代浏览器
-- 摄像头 (用于手势控制)
-
-### 安装与运行
-
-```bash
-# 克隆仓库
-git clone https://github.com/Nuyoahwjl/ZenParticles.git
-
-# 进入项目目录
-cd ZenParticles
-
-# 安装依赖
-npm install
-
-# 启动开发服务器
-npm run dev
-```
-
-访问 `http://localhost:5173` 开始体验！
-
-### 生产构建
-
-```bash
-npm run build
-```
-
-构建产物将输出到 `dist` 目录。
-
-## 🛠️ 技术栈
-
-| 技术 | 用途 |
-|------|------|
-| ⚛️ **React 19** | 用户界面框架 |
-| 🎮 **Three.js** | 3D 图形渲染 |
-| 🌐 **React Three Fiber** | React 的 Three.js 渲染器 |
-| 👁️ **MediaPipe** | 手势识别与计算机视觉 |
-| ⚡ **Vite** | 快速的开发构建工具 |
-| 📘 **TypeScript** | 类型安全 |
-| 🎨 **Tailwind CSS (CDN)** | 原子化 CSS 样式 |
-| 🎯 **Lucide React** | 图标库 |
-
-## 📁 项目结构
-
-```
-ZenParticles/
-├── index.html            # HTML 入口
-├── index.tsx             # React 应用入口
-├── App.tsx               # 应用主组件
-├── types.ts              # TypeScript 类型定义
-├── metadata.json         # 应用元数据
-├── components/
-│   ├── ParticleScene.tsx # 3D 粒子场景
-│   ├── HandTracker.tsx   # 手势追踪模块
-│   └── Controls.tsx      # UI 控制面板
-├── utils/
-│   └── geometry.ts       # 粒子几何生成算法
-├── vite.config.ts        # Vite 配置
-└── tsconfig.json         # TypeScript 配置
-```
-
-## 🎮 使用提示
-
-1. **允许摄像头权限** - 首次使用时需要授权摄像头访问
-2. **保持手部可见** - 确保手部在摄像头视野内
-3. **适当光线** - 良好的光线条件能提升手势识别准确度
-4. **尝试不同形态** - 每种粒子形态都有独特的视觉效果
 
 ---
 
 <div align="center">
 
-**[⬆ 回到顶部](#-zenparticles)**
+## 🎯 About
+
+</div>
+
+<div align="center">
+
+**ZenParticles** is a web-based real-time 3D particle system application that uses MediaPipe gesture recognition technology, allowing users to interact with particles through gestures via webcam.
+
+</div>
+
+---
+
+<div align="center">
+
+### 🛠️ Custom Controls
+
+| Feature | Description |
+|:------:|:------:|
+| 🎨 **Color Selection** | Multiple preset colors + custom color picker |
+| ⚡ **Rotation Speed** | Adjustable auto-rotation speed |
+| 🔵 **Particle Size** | Flexible particle size control |
+| 📹 **Camera Preview** | Toggleable gesture recognition display |
+| 🖥️ **Fullscreen Mode** | Immersive experience |
+
+</div>
+
+---
+
+<div align="center">
+
+## 🚀 Quick Start
+
+</div>
+
+<div align="center">
+
+### Requirements
+
+</div>
+
+<div align="center">
+
+- **Node.js** (v18+ recommended)
+- Modern browser with WebGL support
+- Webcam (for gesture control)
+
+</div>
+
+<div align="center">
+
+### Installation & Running
+
+</div>
+
+```bash
+# Clone the repository
+git clone https://github.com/Nuyoahwjl/ZenParticles.git
+
+# Navigate to the project directory
+cd ZenParticles
+
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
+```
+
+<div align="center">
+
+Visit `http://localhost:5173` to start the experience!
+
+</div>
+
+<div align="center">
+
+### Production Build
+
+</div>
+
+```bash
+npm run build
+```
+
+<div align="center">
+
+Build output will be in the `dist` directory.
+
+</div>
+
+---
+
+<div align="center">
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|:------:|:------:|
+| ⚛️ **React 19** | UI Framework |
+| 🎮 **Three.js** | 3D Graphics Rendering |
+| 🌐 **React Three Fiber** | React renderer for Three.js |
+| 👁️ **MediaPipe** | Gesture Recognition & Computer Vision |
+| ⚡ **Vite** | Fast Development Build Tool |
+| 📘 **TypeScript** | Type Safety |
+| 🎨 **Tailwind CSS (CDN)** | Utility-first CSS Framework |
+| 🎯 **Lucide React** | Icon Library |
+
+</div>
+
+---
+
+<div align="center">
+
+## 📁 Project Structure
+
+</div>
+
+```
+ZenParticles/
+├── index.html            # HTML Entry
+├── index.tsx             # React Application Entry
+├── App.tsx               # Main Application Component
+├── types.ts              # TypeScript Type Definitions
+├── metadata.json         # Application Metadata
+├── components/
+│   ├── ParticleScene.tsx # 3D Particle Scene
+│   ├── HandTracker.tsx   # Gesture Tracking Module
+│   └── Controls.tsx      # UI Control Panel
+├── utils/
+│   └── geometry.ts       # Particle Geometry Generation Algorithm
+├── vite.config.ts        # Vite Configuration
+└── tsconfig.json         # TypeScript Configuration
+```
+
+---
+
+<div align="center">
+
+## 🎮 Usage Tips
+
+</div>
+
+<div align="center">
+
+1. **Allow Camera Permission** - Grant camera access when prompted for the first time
+2. **Keep Hands Visible** - Ensure your hands are within the camera's field of view
+3. **Proper Lighting** - Good lighting conditions improve gesture recognition accuracy
+4. **Try Different Shapes** - Each particle shape offers unique visual effects
+
+</div>
+
+---
+
+<div align="center">
+
+**[⬆ Back to Top](#-zenparticles)**
 
 
