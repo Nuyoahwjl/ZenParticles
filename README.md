@@ -40,8 +40,6 @@
 
 <div align="center">
 
-### 🔨 Custom Controls 🔨
-
 | Feature | Description |
 |:------:|:------:|
 | 🎨 **Color Selection** | Multiple preset colors + custom color picker |
