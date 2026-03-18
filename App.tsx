@@ -2,7 +2,7 @@ import React, { useState, useRef, useCallback } from 'react';
 import ParticleScene from './components/ParticleScene';
 import Controls from './components/Controls';
 import HandTracker from './components/HandTracker';
-import { ParticleState, ShapeType } from './types';
+import { ParticleState, ShapeType, HandGestures } from './types';
 
 function App() {
   const [particleState, setParticleState] = useState<ParticleState>({
@@ -18,7 +18,7 @@ function App() {
 
   // Use a ref for gesture data to avoid re-rendering the whole React tree 60 times a second
   // The ParticleScene components will read from this ref in their animation loop
-  const gestureRef = useRef({ pinch: 1, detected: false });
+  const gestureRef = useRef<HandGestures>({ pinch: 1, detected: false });
 
   const handleGestureUpdate = useCallback((pinch: number, detected: boolean) => {
     // MediaPipe gives us raw data, we can smooth it here if needed, 

@@ -2,7 +2,7 @@ import React, { useMemo, useRef, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
-import { ParticleState, ShapeType } from '../types';
+import { ParticleState, ShapeType, HandGestures } from '../types';
 import { generateParticles } from '../utils/geometry';
 
 // Type augmentation for React Three Fiber elements
@@ -35,7 +35,7 @@ declare module 'react' {
 
 interface ParticleSceneProps {
   particleState: ParticleState;
-  gestureRef: React.MutableRefObject<{ pinch: number; detected: boolean }>;
+  gestureRef: React.MutableRefObject<HandGestures>;
 }
 
 const Particles: React.FC<{ 
@@ -44,7 +44,7 @@ const Particles: React.FC<{
   color: string;
   rotationSpeed: number;
   particleSize: number;
-  gestureRef: React.MutableRefObject<{ pinch: number; detected: boolean }>;
+  gestureRef: React.MutableRefObject<HandGestures>;
 }> = ({ shape, count, color, rotationSpeed, particleSize, gestureRef }) => {
   const mesh = useRef<THREE.Points>(null);
   

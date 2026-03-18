@@ -1,6 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FilesetResolver, HandLandmarker } from '@mediapipe/tasks-vision';
+import { GestureProcessor } from '../utils/gesture';
 import '../types'; // Import types to ensure global JSX augmentation is applied
+
+const DEBUG_GESTURE = false;
+const RESET_THRESHOLD_FRAMES = 120; // Reset adaptive range after 2 seconds without hand
 
 interface HandTrackerProps {
   onGestureUpdate: (pinchDistance: number, isDetected: boolean) => void;
@@ -11,9 +15,17 @@ const HandTracker: React.FC<HandTrackerProps> = ({ onGestureUpdate, visible }) =
   const videoRef = useRef<HTMLVideoElement>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isCalibrating, setIsCalibrating] = useState(false);
+  const [calibrationProgress, setCalibrationProgress] = useState({ min: false, max: false });
+  const [gestureInfo, setGestureInfo] = useState({ pinch: 0, state: 'OPEN' });
   const lastVideoTimeRef = useRef(-1);
   const requestRef = useRef<number | null>(null);
   const landmarkerRef = useRef<HandLandmarker | null>(null);
+  const gestureProcessorRef = useRef<GestureProcessor | null>(null);
+  const debugFrameCountRef = useRef(0);
+  const framesWithoutHandRef = useRef(0);
+  const calibrationFrameCountRef = useRef(0);
+  const gestureUpdateCountRef = useRef(0);
 
   useEffect(() => {
     const initHandLandmarker = async () => {
@@ -70,37 +82,120 @@ const HandTracker: React.FC<HandTrackerProps> = ({ onGestureUpdate, visible }) =
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Get or create gesture processor
+  const getGestureProcessor = () => {
+    if (!gestureProcessorRef.current) {
+      gestureProcessorRef.current = new GestureProcessor({
+        use2DDistance: true,
+        smoothingAlpha: 0.2,
+        adaptiveWindowSize: 60,
+      });
+    }
+    return gestureProcessorRef.current;
+  };
+
+  // Load saved calibration
+  useEffect(() => {
+    const saved = localStorage.getItem('gestureCalibration');
+    if (saved) {
+      try {
+        const { min, max } = JSON.parse(saved);
+        const processor = getGestureProcessor();
+        processor.setCalibration(min, max);
+      } catch (e) {
+        console.error('Failed to load calibration', e);
+      }
+    }
+  }, []);
+
+  const handleStartCalibration = () => {
+    const processor = getGestureProcessor();
+    processor.startCalibration();
+    setIsCalibrating(true);
+    setCalibrationProgress({ min: false, max: false });
+  };
+
+  const handleCaptureMin = () => {
+    const processor = getGestureProcessor();
+    if (processor.captureCalibrationPoint('min')) {
+      setCalibrationProgress(prev => ({ ...prev, min: true }));
+    }
+  };
+
+  const handleCaptureMax = () => {
+    const processor = getGestureProcessor();
+    if (processor.captureCalibrationPoint('max')) {
+      setCalibrationProgress(prev => ({ ...prev, max: true }));
+    }
+  };
+
+  const handleFinishCalibration = () => {
+    const processor = getGestureProcessor();
+    if (processor.finishCalibration()) {
+      setIsCalibrating(false);
+      // Save to localStorage
+      const range = processor.getAdaptiveRange();
+      localStorage.setItem('gestureCalibration', JSON.stringify(range));
+    }
+  };
+
+  const handleClearCalibration = () => {
+    const processor = getGestureProcessor();
+    processor.clearCalibration();
+    setIsCalibrating(false);
+    localStorage.removeItem('gestureCalibration');
+  };
+
   const predictWebcam = () => {
     if (!landmarkerRef.current || !videoRef.current) return;
 
     let startTimeMs = performance.now();
-    
+
     if (lastVideoTimeRef.current !== videoRef.current.currentTime) {
       lastVideoTimeRef.current = videoRef.current.currentTime;
-      
+
       const results = landmarkerRef.current.detectForVideo(videoRef.current, startTimeMs);
 
       if (results.landmarks && results.landmarks.length > 0) {
         const landmarks = results.landmarks[0];
-        // Thumb tip is index 4, Index finger tip is index 8
-        const thumbTip = landmarks[4];
-        const indexTip = landmarks[8];
+        const processor = getGestureProcessor();
+        const processed = processor.update(landmarks);
 
-        // Calculate Euclidean distance (simple 2D approximation is enough for pinch)
-        // Landmarks are normalized 0-1.
-        const distance = Math.sqrt(
-          Math.pow(thumbTip.x - indexTip.x, 2) +
-          Math.pow(thumbTip.y - indexTip.y, 2) + 
-          Math.pow(thumbTip.z - indexTip.z, 2)
-        );
+        onGestureUpdate(processed.normalizedPinch, processed.detected);
 
-        // Normalize distance for interaction
-        // 0.02 is touching, 0.2+ is open
-        const normalizedPinch = Math.min(Math.max((distance - 0.02) / 0.15, 0), 1);
-        
-        onGestureUpdate(normalizedPinch, true);
+        // Reset frames without hand counter
+        framesWithoutHandRef.current = 0;
+
+        // Debug logging
+        if (DEBUG_GESTURE) {
+          debugFrameCountRef.current++;
+          if (debugFrameCountRef.current % 60 === 0) {
+            const range = processor.getAdaptiveRange();
+            console.log(`[Gesture] pinch=${processed.normalizedPinch.toFixed(3)}, raw=${processed.rawDistance.toFixed(3)}, state=${processed.gestureState}, range=[${range.min.toFixed(3)}, ${range.max.toFixed(3)}]`);
+          }
+        }
+
+        // Update gesture info for UI (throttled)
+        gestureUpdateCountRef.current++;
+        if (gestureUpdateCountRef.current % 10 === 0) {
+          setGestureInfo({ pinch: processed.normalizedPinch, state: processed.gestureState });
+        }
       } else {
+        // No hand detected
         onGestureUpdate(0, false);
+        framesWithoutHandRef.current++;
+        // Reset adaptive range when hand is lost for extended period
+        if (framesWithoutHandRef.current >= RESET_THRESHOLD_FRAMES) {
+          const processor = getGestureProcessor();
+          processor.resetAdaptiveRange();
+          framesWithoutHandRef.current = 0;
+          if (DEBUG_GESTURE) console.log('[Gesture] Reset adaptive range due to hand loss');
+        }
+        // Update gesture info for UI (throttled)
+        gestureUpdateCountRef.current++;
+        if (gestureUpdateCountRef.current % 10 === 0) {
+          setGestureInfo({ pinch: 0, state: 'OPEN' });
+        }
       }
     }
 
@@ -120,6 +215,37 @@ const HandTracker: React.FC<HandTrackerProps> = ({ onGestureUpdate, visible }) =
         muted
         className={`w-32 h-24 object-cover transform -scale-x-100 ${loading ? 'opacity-0' : 'opacity-100'}`}
       />
+      {DEBUG_GESTURE && (
+        <div className="absolute top-0 left-0 right-0">
+          {/* Gesture status bar */}
+          <div className="bg-black/50 text-[10px] text-white p-1">
+            Pinch: {gestureInfo.pinch.toFixed(2)} State: {gestureInfo.state}
+          </div>
+          {/* Calibration UI */}
+          <div className="bg-black/70 p-2 text-xs text-white">
+            {!isCalibrating ? (
+              <div className="flex flex-col gap-1">
+                <button onClick={handleStartCalibration} className="bg-blue-500 px-2 py-1 rounded">Calibrate</button>
+                <button onClick={handleClearCalibration} className="bg-gray-500 px-2 py-1 rounded">Clear Calibration</button>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-1">
+                <div className="text-xs">Calibration mode</div>
+                <button onClick={handleCaptureMin} disabled={calibrationProgress.min} className="bg-green-500 px-2 py-1 rounded disabled:opacity-50">
+                  {calibrationProgress.min ? 'Min Captured' : 'Capture Closed Hand'}
+                </button>
+                <button onClick={handleCaptureMax} disabled={calibrationProgress.max} className="bg-green-500 px-2 py-1 rounded disabled:opacity-50">
+                  {calibrationProgress.max ? 'Max Captured' : 'Capture Open Hand'}
+                </button>
+                <button onClick={handleFinishCalibration} disabled={!calibrationProgress.min || !calibrationProgress.max} className="bg-blue-500 px-2 py-1 rounded disabled:opacity-50">
+                  Finish
+                </button>
+                <button onClick={() => setIsCalibrating(false)} className="bg-gray-500 px-2 py-1 rounded">Cancel</button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
       {loading && (
         <div className="absolute inset-0 flex items-center justify-center text-xs text-white/70">
           Loading AI...

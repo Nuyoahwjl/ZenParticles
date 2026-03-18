@@ -22,6 +22,8 @@ export interface ParticleState {
 }
 
 export type HandGestures = {
-  pinchDistance: number; // 0 to 1 (0 = closed, 1 = open)
-  isDetected: boolean;
+  pinch: number; // 0 to 1 (0 = closed, 1 = open)
+  detected: boolean;
+  gestureState?: 'CLOSED' | 'OPENING' | 'OPEN' | 'CLOSING';
+  rawDistance?: number;
 };
