@@ -15,7 +15,7 @@
     "@react-three/fiber": "^9.4.0",
     "@react-three/drei": "^10.7.7",
     "@mediapipe/tasks-vision": "^0.10.34",
-    "lucide-react": "^0.555.0"
+    "lucide-react": "^1.7.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
