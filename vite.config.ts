@@ -5,9 +5,8 @@ import react from '@vitejs/plugin-react';
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, '.', '');
     return {
-      // Base path for GitHub Pages deployment
-      // When deployed to https://<username>.github.io/<repo>/, the base should be '/<repo>/'
-      base: '/ZenParticles/',
+      // Serve assets from the root of the custom GitHub Pages domain.
+      base: '/',
       server: {
         port: 3000,
         host: '0.0.0.0',

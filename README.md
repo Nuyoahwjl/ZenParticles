@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://Nuyoahwjl.github.io/ZenParticles/">
+  <a href="https://3d.wangjiale.xyz/">
     <img src="https://img.shields.io/badge/🚀_Live_Demo-Try_It_Now-00D4AA?style=for-the-badge" alt="Live Demo" />
   </a>
 </p>

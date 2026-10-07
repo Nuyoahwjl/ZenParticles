@@ -64,6 +64,6 @@ App (state) --> ParticleScene (props) --> Particles (useFrame loop)
 
 ### Build Config Notes
 
-- `vite.config.ts`: base path is `/ZenParticles/` (for GitHub Pages); exposes `GEMINI_API_KEY` env var; dev server on port 3000.
+- `vite.config.ts`: base path is `/` for `https://3d.wangjiale.xyz/`; exposes `GEMINI_API_KEY` env var; dev server on port 3000. The root `CNAME` is copied into `dist/` by the deployment workflow; GitHub Pages also requires the custom domain to be set in the repository's Pages settings.
 - `tsconfig.json`: `noEmit` is true (Vite handles output); path alias `@/*` to repo root.
 - GitHub Actions workflow (`.github/workflows/deploy.yml`) builds with Node 20 and deploys to GitHub Pages.
